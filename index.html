@@ -1,0 +1,55 @@
+<html>
+<head>
+<title>Anagram Checker</title>
+<style>
+*{font-size:50px; text-align:center; margin:auto; font-family:Calibri;}
+body{background-color:seashell;}
+
+</style>
+
+</head>
+<body>
+<br/>
+<h1>Anagram Checker</h1>
+<br/>
+<form onsubmit="check()">
+<input type="text" id="str1" placeholder="Enter first String"/>
+<br/><br/>
+<input type="text" id="str2" placeholder="Enter second String"/>
+<br/>
+<br/>
+<button type="submit">Check</button>
+</form>
+</form>
+<h2 id="msg"></h2>
+<script>
+function check()
+{
+event.preventDefault();
+let str1=document.getElementById("str1").value.trim().toLowerCase();
+let str2=document.getElementById("str2").value.trim().toLowerCase();
+let msg=document.getElementById("msg");
+
+if(str1 === "" || str2 === ""){
+    alert("Strings should not be empty");
+    msg.innerHTML = "";
+    return;
+  }
+
+
+
+  let sorted1 = str1.split("").sort().join("");
+  let sorted2 = str2.split("").sort().join("");
+
+if(sorted1 === sorted2){
+    msg.innerHTML = `"${str1}" and "${str2}" are Anagrams `;
+  } else {
+    msg.innerHTML = `"${str1}" and "${str2}" are NOT Anagrams `;
+  }
+
+
+
+}
+</script>
+</body>
+</html>
